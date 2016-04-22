@@ -118,6 +118,46 @@ Add an event trigger for when a button is pressed in person-list.html:
 <button class="btn" click.trigger="selectPerson(person)">Select</button>
 ```
 
+### Setter callback
+(thanks to [@atsu85](https://github.com/atsu85))
+
+Another option is passing the setter/callback function reference from parent to child component using `.call` binding. Then the reference to the callback function that is defined in parent will be stored on child component and it can be used as normal function with the parameters specified by the function declaration in parent component.
+
+Full code: [here](https://github.com/axwalker/aurelia-observer-patterns/tree/setter-callback)
+
+The key pieces:
+
+Add the setter/callback function that You want to be called by the child component:
+
+```typescript
+selectPerson(person) {
+    alert(`${person.firstName} ${person.lastName} selected`);
+}
+```
+
+Pass the callback function to the child component:
+
+```html
+<person-list people.bind="people" select-person-callback.call="selectPerson($event)"></person-list>
+```
+
+Add bindable field for the function reference to child component with a corresponding method to call it when the relevant button is pressed:
+
+```typescript
+@bindable() selectPersonCallback: (Person) => void;
+
+selectPerson(person) {
+    this.selectPersonCallback(person);
+}
+```
+
+Just like with the previous example using bindables,
+add an event trigger for when a button is pressed in person-list.html:
+
+```html
+<button class="btn" click.trigger="selectPerson(person)">Select</button>
+```
+
 ### Publish/subscribe (aurelia-event-aggregator)
 
 Another option is to use the publish/subscribe pattern. Other blogs ([like this one](http://ilikekillnerds.com/2016/02/working-with-the-aurelia-event-aggregator/)) describe Aurelia's event aggregator in more detail. The idea is that you have can publish events to some channel in one component (identified by a string - eg `person:selected`) and then subscribe to that channel anywhere else in your application.
