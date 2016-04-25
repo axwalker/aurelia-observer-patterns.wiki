@@ -163,7 +163,7 @@ add an event trigger for when a button is pressed in person-list.html:
 
 Another option is using Dependency Injection to inject shared state object to both (parent and child) components. Then the shared state object can be used as normal object to set property value in child component and to read (or even observe value changes) it in parent.
 
-Full code: [here](https://github.com/atsu85/aurelia-observer-patterns/tree/shared-state-object)
+Full code: [here](https://github.com/axwalker/aurelia-observer-patterns/tree/shared-state-object)
 
 The key pieces:
 
